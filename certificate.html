@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waraqaa Ragaa Keetti</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background: #f4f4f4; padding: 50px; }
+        .cert-box { background: white; padding: 40px; border: 10px double #cd7f32; max-width: 600px; margin: auto; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; }
+        .name { font-size: 28px; font-weight: bold; color: #27ae60; margin: 20px 0; }
+        .id { font-size: 12px; color: #7f8c8d; margin-top: 30px; }
+        button { background: #2980b9; color: white; padding: 10px 20px; border: none; cursor: pointer; font-size: 16px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="cert-box" id="certArea">
+        <h1>WARAQAA RAGAA</h1>
+        <p>Gooticha/Gootittii barumsa HTML, CSS fi JS xumurteef:</p>
+        <div class="name" id="studentName">Barbadaa jira...</div>
+        <p>Qormaata dabartee waan argamteef ragaan kun kennameefera.</p>
+        <div class="id" id="certIdDisplay">ID: ------</div>
+        
+        <button onclick="window.print()">Download (PDF)</button>
+    </div>
+
+    <script>
+        // URL irraa ID fudhachuu
+        const urlParams = new URLSearchParams(window.location.search);
+        const certId = urlParams.get('id');
+
+        if (certId) {
+            // API backend irraa maqaa fiduuf
+            fetch(`/api/certificate/${certId}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.error) {
+                        document.getElementById('certArea').innerHTML = `<h2>${data.error}</h2>`;
+                    } else {
+                        document.getElementById('studentName').innerText = data.name;
+                        document.getElementById('certIdDisplay').innerText = "Certificate ID: " + data.cert_id;
+                    }
+                })
+                .catch(() => {
+                    document.getElementById('certArea').innerHTML = `<h2>Dogoggorri uumameera!</h2>`;
+                });
+        } else {
+            document.getElementById('certArea').innerHTML = `<h2>ID'n Certificate hin argamne!</h2>`;
+        }
+    </script>
+</body>
+</html>
